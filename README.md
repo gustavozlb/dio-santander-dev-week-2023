@@ -18,7 +18,7 @@ Java RESTful API criada para a Santander Dev Week, adaptada e expandida com enti
    ```bash
    git clone https://github.com/gustavozlb/santander-dev-week-2023.git
    cd santander-dev-week-2023
-2. Clone o repositório:
+2. Execute com Gradle:
    ```bash
    ./gradlew bootRun
 
