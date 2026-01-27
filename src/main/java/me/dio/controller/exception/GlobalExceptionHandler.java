@@ -30,4 +30,12 @@ public class GlobalExceptionHandler {
         logger.error(message, unexpectedException);
         return new ResponseEntity<>(message, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<String> handleDataIntegrityViolation(org.springframework.dao.DataIntegrityViolationException ex) {
+        return new ResponseEntity<>("Database constraint violation: " + ex.getMostSpecificCause().getMessage(),
+                HttpStatus.CONFLICT);
+    }
+
+
 }

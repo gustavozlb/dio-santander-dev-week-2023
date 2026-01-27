@@ -1,8 +1,7 @@
 package me.dio.domain.model;
 
 import jakarta.persistence.*;
-
-import java.util.List;
+import jakarta.validation.constraints.Email;
 
 @Entity(name = "tb_user")
 public class User {
@@ -11,24 +10,23 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String name;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    private Account account;
+    @Email
+    @Column(unique = true, nullable = false)
+    private String email;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    private Card card;
+    @Column(nullable = false)
+    private String password;
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<Feature> features;
+    @Column(name = "account_number", length = 11, nullable = false, unique = true)
+    private String accountNumber;
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<News> news;
-
+    // Getters e Setters
     public Long getId() {
         return id;
     }
-
     public void setId(Long id) {
         this.id = id;
     }
@@ -36,41 +34,28 @@ public class User {
     public String getName() {
         return name;
     }
-
     public void setName(String name) {
         this.name = name;
     }
 
-    public Account getAccount() {
-        return account;
+    public String getEmail() {
+        return email;
+    }
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public void setAccount(Account account) {
-        this.account = account;
+    public String getPassword() {
+        return password;
+    }
+    public void setPassword(String password) {
+        this.password = password;
     }
 
-    public Card getCard() {
-        return card;
+    public String getAccountNumber() {
+        return accountNumber;
     }
-
-    public void setCard(Card card) {
-        this.card = card;
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
     }
-
-    public List<Feature> getFeatures() {
-        return features;
-    }
-
-    public void setFeatures(List<Feature> features) {
-        this.features = features;
-    }
-
-    public List<News> getNews() {
-        return news;
-    }
-
-    public void setNews(List<News> news) {
-        this.news = news;
-    }
-
 }
