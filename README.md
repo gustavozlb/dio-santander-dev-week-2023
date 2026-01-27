@@ -3,7 +3,7 @@
 Java RESTful API criada para a Santander Dev Week, adaptada e expandida com entidades próprias como **Game**, **Cart**, **Order**, **Review** e **User**.
 
 ## 🚀 Principais Tecnologias
-- **Java 17** → versão LTS mais recente do Java, aproveitando recursos modernos da linguagem.  
+- **Java 17** → versão usada no SantanderDevWeek2023, aproveitando recursos modernos da linguagem.  
 - **Spring Boot 3** → produtividade máxima com autoconfiguração e suporte atualizado.  
 - **Spring Data JPA** → abstração da camada de persistência, simplificando o acesso ao banco de dados.  
 - **H2 Database** → banco em memória para testes rápidos, configurado em modo PostgreSQL para suportar `SEQUENCE`.  
@@ -26,8 +26,8 @@ Java RESTful API criada para a Santander Dev Week, adaptada e expandida com enti
 # 🎨 Link do Figma
 [👉 Clique aqui para abrir o Figma](https://www.figma.com/file/0ZsjwjsYlYd3timxqMWlbj/SANTANDER---Projeto-Web%2FMobile?type=design&node-id=1421%3A432&mode=design&t=6dPQuerScEQH0zAn-1)
 
-O Figma foi utilizado para abstração inicial do domínio.  
-No seu projeto, o domínio foi expandido para refletir um e-commerce de games com carrinho, pedidos e avaliações.
+O Figma foi utilizado para abstração inicial do dev week.  
+No meu projeto, o domínio foi expandido para refletir um e-commerce de games com carrinho, pedidos e avaliações.
 
 
 # 📊 Diagrama de Classes (Domínio da API)
