@@ -23,11 +23,11 @@ Java RESTful API criada para a Santander Dev Week, adaptada e expandida com enti
    ./gradlew bootRun
 
 (no Windows, use gradlew.bat bootRun)
-#🎨 Link do Figma
+# 🎨 Link do Figma
 O Figma foi utilizado para abstração inicial do domínio.
 No seu projeto, o domínio foi expandido para refletir um e-commerce de games com carrinho, pedidos e avaliações.
 
-#📊 Diagrama de Classes (Domínio da API)
+# 📊 Diagrama de Classes (Domínio da API)
  ```mermaid
 classDiagram
   class User {
@@ -74,7 +74,7 @@ classDiagram
   Cart "1" *-- "N" Game
   Game "1" *-- "N" Review
  ```
-#🔗 Endpoints principais
+# 🔗 Endpoints principais
 POST /users → cria um usuário
 
 GET /users/{id} → busca usuário por ID
