@@ -1,62 +1,98 @@
 # Santander Dev Week 2023
 
-Java RESTful API criada para a Santander Dev Week.
+Java RESTful API criada para a Santander Dev Week, adaptada e expandida com entidades próprias como **Game**, **Cart**, **Order**, **Review** e **User**.
 
-## Principais Tecnologias
- - **Java 17**: Utilizaremos a versão LTS mais recente do Java para tirar vantagem das últimas inovações que essa linguagem robusta e amplamente utilizada oferece;
- - **Spring Boot 3**: Trabalharemos com a mais nova versão do Spring Boot, que maximiza a produtividade do desenvolvedor por meio de sua poderosa premissa de autoconfiguração;
- - **Spring Data JPA**: Exploraremos como essa ferramenta pode simplificar nossa camada de acesso aos dados, facilitando a integração com bancos de dados SQL;
- - **OpenAPI (Swagger)**: Vamos criar uma documentação de API eficaz e fácil de entender usando a OpenAPI (Swagger), perfeitamente alinhada com a alta produtividade que o Spring Boot oferece;
- - **Railway**: facilita o deploy e monitoramento de nossas soluções na nuvem, além de oferecer diversos bancos de dados como serviço e pipelines de CI/CD.
+## 🚀 Principais Tecnologias
+- **Java 17** → versão LTS mais recente do Java, aproveitando recursos modernos da linguagem.  
+- **Spring Boot 3** → produtividade máxima com autoconfiguração e suporte atualizado.  
+- **Spring Data JPA** → abstração da camada de persistência, simplificando o acesso ao banco de dados.  
+- **H2 Database** → banco em memória para testes rápidos, configurado em modo PostgreSQL para suportar `SEQUENCE`.  
+- **OpenAPI (Swagger)** → documentação interativa dos endpoints.  
+- **Railway** → deploy e monitoramento na nuvem, com suporte a bancos de dados e pipelines CI/CD.  
 
-## [Link do Figma](https://www.figma.com/file/0ZsjwjsYlYd3timxqMWlbj/SANTANDER---Projeto-Web%2FMobile?type=design&node-id=1421%3A432&mode=design&t=6dPQuerScEQH0zAn-1)
+---
 
-O Figma foi utilizado para a abstração do domínio desta API, sendo útil na análise e projeto da solução.
+## ▶️ Como rodar o projeto (Gradle)
 
-## Diagrama de Classes (Domínio da API)
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/gustavozlb/santander-dev-week-2023.git
+   cd santander-dev-week-2023
+2. Clone o repositório:
+   ```bash
+   ./gradlew bootRun
 
-```mermaid
+(no Windows, use gradlew.bat bootRun)
+#🎨 Link do Figma
+O Figma foi utilizado para abstração inicial do domínio.
+No seu projeto, o domínio foi expandido para refletir um e-commerce de games com carrinho, pedidos e avaliações.
+
+#📊 Diagrama de Classes (Domínio da API)
+ ```mermaid
 classDiagram
   class User {
     -String name
-    -Account account
-    -Feature[] features
-    -Card card
-    -News[] news
+    -String email
+    -String password
+    -String accountNumber
+    -Cart cart
+    -Review[] reviews
+    -Order[] orders
   }
 
-  class Account {
-    -String number
-    -String agency
-    -Number balance
-    -Number limit
-  }
-
-  class Feature {
-    -String icon
+  class Game {
+    -String title
+    -String genre
+    -BigDecimal price
     -String description
+    -Review[] reviews
   }
 
-  class Card {
-    -String number
-    -Number limit
+  class Cart {
+    -Game[] games
+    -User user
+    +BigDecimal calculateTotal()
   }
 
-  class News {
-    -String icon
-    -String description
+  class Order {
+    -Cart cart
+    -User user
+    -LocalDateTime createdAt
   }
 
-  User "1" *-- "1" Account
-  User "1" *-- "N" Feature
-  User "1" *-- "1" Card
-  User "1" *-- "N" News
-```
+  class Review {
+    -Game game
+    -User user
+    -int note
+    -String comment
+    -LocalDateTime createdAt
+  }
 
-## IMPORTANTE
+  User "1" *-- "1" Cart
+  User "1" *-- "N" Order
+  User "1" *-- "N" Review
+  Cart "1" *-- "N" Game
+  Game "1" *-- "N" Review
+ ```
+#🔗 Endpoints principais
+POST /users → cria um usuário
 
-Este projeto foi construído com um viés totalmente educacional para a DIO. Por isso, disponibilizamos uma versão mais robusta dele no repositório oficial da DIO:
+GET /users/{id} → busca usuário por ID
 
-### [digitalinnovationone/santander-dev-week-2023-api](https://github.com/digitalinnovationone/santander-dev-week-2023-api)
+POST /games → cria um jogo
 
-Lá incluímos todas os endpoints de CRUD, além de aplicar boas práticas (uso de DTOs e refinamento na documentação da OpenAPI). Sendo assim, caso queira um desafio/referência mais completa é só acessar 👊🤩
+GET /games → lista todos os jogos
+
+POST /carts → cria um carrinho
+
+POST /orders → cria um pedido
+
+POST /reviews → cria uma avaliação
+
+# 📌 IMPORTANTE
+Este projeto foi construído com foco educacional, inspirado na Santander Dev Week.
+A versão oficial da DIO está disponível em:
+👉 digitalinnovationone/santander-dev-week-2023-api
+
+Lá incluímos todos os endpoints de CRUD, além de aplicar boas práticas (uso de DTOs e refinamento na documentação da OpenAPI). Sendo assim, caso queira um desafio/referência mais completa é só acessar 👊🤩
+
