@@ -93,9 +93,8 @@ POST /orders → cria um pedido
 POST /reviews → cria uma avaliação
 
 # 📌 IMPORTANTE
-Este projeto foi construído com foco educacional, inspirado na Santander Dev Week.
-A versão oficial da DIO está disponível em:
-👉 digitalinnovationone/santander-dev-week-2023-api
+Este projeto foi construído com foco educacional, inspirado na **Santander Dev Week**.  
+A versão oficial da DIO está disponível em:  
+👉 [digitalinnovationone/santander-dev-week-2023-api](https://github.com/digitalinnovationone/santander-dev-week-2023-api)
 
-Lá incluímos todos os endpoints de CRUD, além de aplicar boas práticas (uso de DTOs e refinamento na documentação da OpenAPI). Sendo assim, caso queira um desafio/referência mais completa é só acessar 👊🤩
 
