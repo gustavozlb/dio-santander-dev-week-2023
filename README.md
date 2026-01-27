@@ -24,8 +24,11 @@ Java RESTful API criada para a Santander Dev Week, adaptada e expandida com enti
 
 (no Windows, use gradlew.bat bootRun)
 # 🎨 Link do Figma
-O Figma foi utilizado para abstração inicial do domínio.
+[👉 Clique aqui para abrir o Figma](https://www.figma.com/file/0ZsjwjsYlYd3timxqMWlbj/SANTANDER---Projeto-Web%2FMobile?type=design&node-id=1421%3A432&mode=design&t=6dPQuerScEQH0zAn-1)
+
+O Figma foi utilizado para abstração inicial do domínio.  
 No seu projeto, o domínio foi expandido para refletir um e-commerce de games com carrinho, pedidos e avaliações.
+
 
 # 📊 Diagrama de Classes (Domínio da API)
  ```mermaid
